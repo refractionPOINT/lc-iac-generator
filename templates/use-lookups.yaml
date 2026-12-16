@@ -6,7 +6,6 @@ extensions:
 resources:
     lookup:
         - crimeware-ips
-        - talos-ip-blacklist
         - ransomware-domains
         - tor-ips
         - linux-malware-hashes
@@ -14,21 +13,6 @@ resources:
         - zeus-bad-ips
 hives:
     dr-general:
-        Talos IP Blacklist Hit:
-            data:
-                detect:
-                    event: NETWORK_CONNECTIONS
-                    op: lookup
-                    path: event/NETWORK_ACTIVITY/?/IP_ADDRESS
-                    resource: lcr://lookup/talos-ip-blacklist
-                respond:
-                    - action: report
-                      name: Talos IP Blacklist Hit
-            usr_mtd:
-                enabled: true
-                expiry: 0
-                tags: []
-                comment: ""
         Crimeware IP Lookup:
             data:
                 detect:
