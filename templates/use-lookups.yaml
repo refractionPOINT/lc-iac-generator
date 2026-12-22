@@ -18,7 +18,7 @@ hives:
                 detect:
                     event: NETWORK_CONNECTIONS
                     op: lookup
-                    path: event/NETWORK_ACTIVITY/?/IP_ADDRESS
+                    path: event/NETWORK_ACTIVITY/?/?/IP_ADDRESS
                     resource: lcr://lookup/crimeware-ips
                 respond:
                     - action: report
@@ -63,7 +63,7 @@ hives:
                 detect:
                     event: NETWORK_CONNECTIONS
                     op: lookup
-                    path: event/NETWORK_ACTIVITY/?/IP_ADDRESS
+                    path: event/NETWORK_ACTIVITY/?/?/IP_ADDRESS
                     resource: lcr://lookup/zeus-bad-ips
                 respond:
                     - action: report
@@ -78,7 +78,7 @@ hives:
                 detect:
                     event: NETWORK_CONNECTIONS
                     op: lookup
-                    path: event/NETWORK_ACTIVITY/?/IP_ADDRESS
+                    path: event/NETWORK_ACTIVITY/?/?/IP_ADDRESS
                     resource: lcr://lookup/tor-ips
                 respond:
                     - action: report
